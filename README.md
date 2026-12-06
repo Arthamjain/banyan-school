@@ -4,6 +4,9 @@ Banyan is a **design prototype** for school management and learning management
 software (SMS + LMS). It is a dummy site: a marketing page and a clickable demo
 app, filled with a made-up school. Nothing is saved or sent.
 
+**See it live:** <https://arthamjain.github.io/banyan-school/>
+(every push to `main` updates the live site within a minute or two).
+
 The goal of this project is a shared understanding of *how school software
 should look and feel* for principals, teachers, office staff and parents who
 are not very comfortable with technology.
