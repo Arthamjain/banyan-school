@@ -1,0 +1,220 @@
+/* ==========================================================
+   Banyan — shared tokens and base styles
+   See DESIGN.md for the reasoning behind every value here.
+   ========================================================== */
+
+:root {
+  /* Colour — taken from objects in a school */
+  --chalkboard: #1F4A3A;
+  --chalkboard-deep: #163628;
+  --chalkboard-soft: #E3EEE8;
+  --pencil: #F5B82E;
+  --pencil-soft: #FFF3D1;
+  --paper: #F4F7FB;
+  --white: #FFFFFF;
+  --ink: #17222E;
+  --ink-soft: #4A5868;
+  --line: #D6DFEA;
+  --sky: #DCE8F7;
+  --sky-ink: #24527F;
+  --leaf: #2E8B5E;
+  --leaf-soft: #DDF2E6;
+  --rose: #C8364F;
+  --rose-soft: #FBE3E7;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --text-scale: 1; /* changed by the A / A+ / A++ switch */
+
+  /* Radius has a hierarchy: big objects are softer than small controls */
+  --r-panel: 28px;
+  --r-card: 18px;
+  --r-control: 14px;
+  --r-pill: 999px;
+
+  --shadow-lift: 0 1px 0 rgba(23, 34, 46, .04), 0 18px 40px -18px rgba(31, 74, 58, .35);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The hidden attribute must always win over component display rules */
+[hidden] { display: none !important; }
+
+html {
+  font-size: calc(112.5% * var(--text-scale)); /* 18px base */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-weight: 700;
+}
+
+p { margin: 0; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* Visible, generous keyboard focus — never removed */
+:focus-visible {
+  outline: 3px solid var(--pencil);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--white);
+  padding: .7rem 1rem;
+  border-radius: var(--r-control);
+  text-decoration: none;
+  transition: top .2s var(--ease-out);
+}
+.skip-link:focus { top: 1rem; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 52px;
+  padding: .8rem 1.35rem;
+  border-radius: var(--r-control);
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform .18s var(--ease-out), background-color .18s, box-shadow .18s, border-color .18s;
+}
+.btn:active { transform: scale(.97); }
+.btn svg { width: 1.2em; height: 1.2em; flex: none; }
+
+.btn-primary { background: var(--chalkboard); color: var(--white); }
+.btn-primary:hover { background: var(--chalkboard-deep); box-shadow: 0 10px 24px -12px rgba(31, 74, 58, .7); }
+
+.btn-pencil { background: var(--pencil); color: var(--ink); }
+.btn-pencil:hover { background: #F0A913; }
+
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--chalkboard); background: var(--white); }
+
+.btn-small { min-height: 44px; padding: .5rem .95rem; font-size: .9rem; }
+
+/* ---------- Status tags: colour is always paired with a word ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .65rem;
+  border-radius: var(--r-pill);
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tag::before {
+  content: "";
+  width: .5rem; height: .5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.tag-good { background: var(--leaf-soft); color: #1C6644; }
+.tag-bad  { background: var(--rose-soft); color: #A02840; }
+.tag-act  { background: var(--pencil-soft); color: #7A5600; }
+.tag-calm { background: var(--sky); color: var(--sky-ink); }
+
+/* ---------- Brand mark ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+.brand-mark { width: 38px; height: 38px; flex: none; }
+
+/* ---------- Toast: confirms what just happened ---------- */
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: grid;
+  gap: .5rem;
+  width: min(92vw, 440px);
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  border-radius: var(--r-card);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .45);
+  animation: toast-in .45s var(--ease-spring) both;
+  pointer-events: auto;
+}
+.toast svg { width: 1.4rem; height: 1.4rem; color: var(--pencil); flex: none; }
+.toast.is-leaving { animation: toast-out .3s ease-in both; }
+.toast button {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: var(--pencil);
+  font-weight: 700;
+  text-decoration: underline;
+  min-height: 44px;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(24px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateY(12px); }
+}
+
+/* Respect people who asked their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

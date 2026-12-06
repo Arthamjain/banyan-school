@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banyan demo — Greenfield Public School</title>
+  <meta name="theme-color" content="#1F4A3A">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <div class="demo-ribbon" role="note">
+    This is a demo with a made-up school. Nothing you do is saved or sent.
+    <a href="index.html">Back to the Banyan website</a>
+  </div>
+
+  <div class="shell">
+    <!-- Side navigation (becomes a bottom bar on phones) -->
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="Banyan website">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#F4F7FB"/>
+          <path d="M20 31V18M20 22c-3-1-6-3-7-6M20 20c3-1 6-3 7-6M14 31v-5M26 31v-5" stroke="#1F4A3A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <circle cx="20" cy="12" r="4.5" fill="#F5B82E"/>
+        </svg>
+        <span>Banyan</span>
+      </a>
+      <p class="sidebar-school">Greenfield Public School</p>
+      <nav aria-label="Sections" id="nav"></nav>
+      <div class="sidebar-help">
+        <svg aria-hidden="true"><use href="#i-help"/></svg>
+        <p><strong>Stuck?</strong> Call the Banyan helpline: 1800 200 300. A person answers.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">Today</h1>
+          <p id="pageDate"></p>
+        </div>
+
+        <div class="topbar-tools">
+          <label class="role-pick">
+            <span>Viewing as</span>
+            <select id="roleSelect">
+              <option value="principal">Principal</option>
+              <option value="teacher">Teacher</option>
+              <option value="office">Office &amp; fees</option>
+              <option value="parent">Parent</option>
+            </select>
+          </label>
+
+          <div class="text-size" role="group" aria-label="Text size">
+            <svg aria-hidden="true"><use href="#i-textSize"/></svg>
+            <button type="button" data-scale="1" aria-pressed="true">A</button>
+            <button type="button" data-scale="1.12" aria-pressed="false">A+</button>
+            <button type="button" data-scale="1.25" aria-pressed="false">A++</button>
+          </div>
+
+          <div class="me" id="me" aria-label="Signed in user"></div>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Confirm dialog: nothing goes to parents without a preview (DESIGN.md §7) -->
+  <dialog id="confirm" class="confirm" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <h2 id="confirmTitle"></h2>
+      <div id="confirmBody"></div>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" value="cancel">Go back</button>
+        <button class="btn btn-primary" value="ok" id="confirmOk"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

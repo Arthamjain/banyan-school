@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banyan — run your school day from one calm screen</title>
+  <meta name="description" content="Banyan is school management and learning software for people who would rather be teaching. Attendance, fees, homework and parent messages in plain words.">
+  <meta name="theme-color" content="#1F4A3A">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Header ===================== -->
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Banyan home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#1F4A3A"/>
+          <path d="M20 31V18M20 22c-3-1-6-3-7-6M20 20c3-1 6-3 7-6M14 31v-5M26 31v-5" stroke="#F4F7FB" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <circle cx="20" cy="12" r="4.5" fill="#F5B82E"/>
+        </svg>
+        Banyan
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#roles">For your role</a>
+        <a href="#day">A school day</a>
+        <a href="#jobs">What it does</a>
+        <a href="#promises">Our promises</a>
+      </nav>
+      <a class="btn btn-primary btn-small" href="app.html">Open the demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker"><svg aria-hidden="true"><use href="#i-leaf"/></svg> School management and learning, in plain words</p>
+          <h1 id="hero-title">Run your school day from one calm screen.</h1>
+          <p class="hero-lede">Attendance, fees, homework and messages to parents. Banyan shows you what needs you today, and quietly handles the rest.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="app.html">
+              <svg aria-hidden="true"><use href="#i-play"/></svg> Try the demo
+            </a>
+            <a class="btn btn-ghost" href="#roles">See it for your role</a>
+          </div>
+          <p class="hero-note"><svg aria-hidden="true"><use href="#i-shield"/></svg> No training day needed. If you can use WhatsApp, you can use Banyan.</p>
+        </div>
+
+        <!-- The one orchestrated animation on this page: the school morning fills in -->
+        <div class="today-board" id="todayBoard" aria-label="Example of the Today screen for a principal">
+          <div class="tb-head">
+            <div>
+              <p class="tb-school">Greenfield Public School</p>
+              <p class="tb-date">Good morning, Mrs. Rao</p>
+            </div>
+            <span class="tag tag-calm">Monday, 8 Dec</span>
+          </div>
+
+          <div class="tb-bells" aria-hidden="true">
+            <div class="tb-bells-track">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span class="is-lunch">Lunch</span><span>5</span><span>6</span><span>7</span>
+            </div>
+            <div class="tb-bell-marker" id="bellMarker">
+              <svg><use href="#i-bell"/></svg>
+            </div>
+          </div>
+          <p class="tb-now" id="bellNow">Period 3 is on: Class 6B has Science with Mr. Sheikh</p>
+
+          <div class="tb-body">
+            <div class="tb-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" class="ring-bg"/>
+                <circle cx="60" cy="60" r="50" class="ring-fill" id="ringFill"/>
+              </svg>
+              <div class="tb-ring-label">
+                <strong id="ringCount">0</strong>
+                <span>of 900 in school</span>
+              </div>
+            </div>
+            <ul class="tb-classes" id="tbClasses" aria-label="Classes that have taken attendance"></ul>
+          </div>
+
+          <div class="tb-needs">
+            <p class="tb-needs-title">3 things need you</p>
+            <ul id="tbNeeds">
+              <li><span class="dot"></span>Class 9C has not taken attendance yet</li>
+              <li><span class="dot"></span>7 fee reminders are ready to send</li>
+              <li><span class="dot"></span>Sports day notice is waiting for your approval</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Roles ===================== -->
+    <section class="roles" id="roles" aria-labelledby="roles-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="roles-title">Everyone in your school sees only what they need.</h2>
+          <p>Pick a role to see Banyan through their eyes.</p>
+        </div>
+
+        <div class="role-tabs" role="tablist" aria-label="Choose a role">
+          <button role="tab" id="tab-principal" aria-controls="panel-role" aria-selected="true" data-role="principal">
+            <svg aria-hidden="true"><use href="#i-principal"/></svg> Principal
+          </button>
+          <button role="tab" id="tab-teacher" aria-controls="panel-role" aria-selected="false" tabindex="-1" data-role="teacher">
+            <svg aria-hidden="true"><use href="#i-teacher"/></svg> Teacher
+          </button>
+          <button role="tab" id="tab-office" aria-controls="panel-role" aria-selected="false" tabindex="-1" data-role="office">
+            <svg aria-hidden="true"><use href="#i-office"/></svg> Office &amp; fees
+          </button>
+          <button role="tab" id="tab-parent" aria-controls="panel-role" aria-selected="false" tabindex="-1" data-role="parent">
+            <svg aria-hidden="true"><use href="#i-parent"/></svg> Parent
+          </button>
+        </div>
+
+        <div class="role-panel" id="panel-role" role="tabpanel" aria-labelledby="tab-principal" tabindex="0">
+          <div class="role-story">
+            <p class="role-person" id="rolePerson"></p>
+            <blockquote id="roleQuote"></blockquote>
+            <ul class="role-gets" id="roleGets"></ul>
+            <a class="btn btn-primary" id="roleLink" href="app.html">Open the demo</a>
+          </div>
+          <div class="role-preview" id="rolePreview" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== A school day (a real sequence, so it is numbered by time) ===================== -->
+    <section class="day" id="day" aria-labelledby="day-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="day-title">A school day with Banyan</h2>
+          <p>What happens between the first bell and the last, without a single register or phone tree.</p>
+        </div>
+        <ol class="day-line">
+          <li>
+            <time>7:45</time>
+            <h3>The first bell</h3>
+            <p>Teachers open Banyan on their phones. Their classes for the day are already there.</p>
+          </li>
+          <li>
+            <time>8:05</time>
+            <h3>Attendance in 30 seconds</h3>
+            <p>Everyone starts as present. Tap only the children who are missing, then save.</p>
+          </li>
+          <li>
+            <time>8:15</time>
+            <h3>Parents know</h3>
+            <p>Parents of absent children get one short message, in their own language.</p>
+          </li>
+          <li>
+            <time>11:30</time>
+            <h3>Homework, posted once</h3>
+            <p>A photo of the board or a typed note reaches every child in the section.</p>
+          </li>
+          <li>
+            <time>1:30</time>
+            <h3>Fees, without chasing</h3>
+            <p>The office checks a list of who is due and sends polite reminders in one go.</p>
+          </li>
+          <li>
+            <time>3:30</time>
+            <h3>The day, summed up</h3>
+            <p>The principal sees what happened today and what tomorrow needs.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== Jobs ===================== -->
+    <section class="jobs" id="jobs" aria-labelledby="jobs-title">
+      <div class="wrap jobs-grid">
+        <div class="jobs-intro">
+          <h2 id="jobs-title">Six jobs, done well. Not sixty menus.</h2>
+          <p>Most school software tries to do everything and ends up hard to use. Banyan starts with the six things a school does every single day.</p>
+          <a class="btn btn-ghost" href="app.html">Walk through them in the demo</a>
+        </div>
+        <ul class="jobs-list">
+          <li>
+            <span class="job-icon"><svg aria-hidden="true"><use href="#i-attendance"/></svg></span>
+            <div>
+              <h3>Attendance</h3>
+              <p>Tap the absent children. Parents are told automatically.</p>
+            </div>
+            <span class="job-who">Teachers</span>
+          </li>
+          <li>
+            <span class="job-icon"><svg aria-hidden="true"><use href="#i-fees"/></svg></span>
+            <div>
+              <h3>Fees</h3>
+              <p>See who has paid and who is due. Send reminders and receipts.</p>
+            </div>
+            <span class="job-who">Office</span>
+          </li>
+          <li>
+            <span class="job-icon job-icon-sky"><svg aria-hidden="true"><use href="#i-homework"/></svg></span>
+            <div>
+              <h3>Homework &amp; lessons</h3>
+              <p>Post homework, share notes and videos, collect work back.</p>
+            </div>
+            <span class="job-who">Teachers, students</span>
+          </li>
+          <li>
+            <span class="job-icon"><svg aria-hidden="true"><use href="#i-messages"/></svg></span>
+            <div>
+              <h3>Messages</h3>
+              <p>Write to one parent, a class, or the whole school. Preview before sending.</p>
+            </div>
+            <span class="job-who">Everyone</span>
+          </li>
+          <li>
+            <span class="job-icon"><svg aria-hidden="true"><use href="#i-timetable"/></svg></span>
+            <div>
+              <h3>Timetable</h3>
+              <p>Who is teaching where, right now. Find a substitute in two taps.</p>
+            </div>
+            <span class="job-who">Principal</span>
+          </li>
+          <li>
+            <span class="job-icon job-icon-sky"><svg aria-hidden="true"><use href="#i-report"/></svg></span>
+            <div>
+              <h3>Report cards</h3>
+              <p>Enter marks once. Report cards are made and shared for you.</p>
+            </div>
+            <span class="job-who">Teachers, parents</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== Promises ===================== -->
+    <section class="promises" id="promises" aria-labelledby="promises-title">
+      <div class="wrap">
+        <h2 id="promises-title">Made for people who would rather be teaching.</h2>
+        <ul class="promise-list">
+          <li>
+            <svg aria-hidden="true"><use href="#i-eye"/></svg>
+            <h3>Every icon has a word</h3>
+            <p>You never have to guess what a picture means.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#i-shield"/></svg>
+            <h3>Nothing goes out by mistake</h3>
+            <p>Every message to parents shows a preview first.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#i-textSize"/></svg>
+            <h3>Text you can read</h3>
+            <p>Large letters by default, and a button to make them larger.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#i-undo"/></svg>
+            <h3>Undo, almost everywhere</h3>
+            <p>Tapped the wrong child? Change it back in one tap.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== Call to action ===================== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <h2 id="cta-title">See your own school day in Banyan.</h2>
+        <p>The demo is filled with an example school. Click around; nothing you do is saved or sent.</p>
+        <div class="cta-actions">
+          <a class="btn btn-pencil" href="app.html?role=principal">Try it as a principal</a>
+          <a class="btn btn-ghost-light" href="app.html?role=teacher">Try it as a teacher</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Banyan is a design study for school management software. All names and numbers are made up.</p>
+      <a href="https://github.com/Arthamjain/banyan-school">View the project on GitHub</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>
